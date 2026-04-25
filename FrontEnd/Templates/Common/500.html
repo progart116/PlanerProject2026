@@ -1,0 +1,26 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>500 Internal Server Error</title>
+        <link rel="stylesheet" href="{% static 'Common/css/500.css' %}">
+    </head>
+
+    <body>
+
+        <div class="center">
+            <p id="digits">500</p>
+            <p id="letters">Internal Server Error</p>
+        </div>
+
+        <p id="description">Description: {{error}}</p>
+
+        <a href="{% url 'main_page' %}">На главную</a>
+
+    </body>
+
+</html>

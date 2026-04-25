@@ -1,0 +1,26 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Добавление заметки</title>
+        <link rel="stylesheet" href="{% static 'Common/css/forms.css' %}">
+    </head>
+
+    <body>
+
+        <form action="{% url 'NoteApp:add_note_send' %}" method="post">
+            {% csrf_token %}
+            <h1>Добавление заметки</h1>
+            {{ form.as_p }}
+            <button id="button-login" type="submit">Добавить</button>
+            <a href="{% url 'NoteApp:list_notes' %}">Назад</a>
+            <div id="error-message">{{error_message}}</div>
+        </form>
+
+    </body>
+
+</html>

@@ -1,0 +1,24 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Добавить напоминание</title>
+        <link rel="stylesheet" href="{% static 'Common/css/forms.css' %}">
+    </head>
+
+    <body>
+        <form action="{% url 'ReminderApp:add_send' %}" method="post">
+            {% csrf_token %}
+            <h1>Добавление напоминания</h1>
+            {{ form.as_p }}
+            <button id="button-login" type="submit">Добавить</button>
+            <a href="{% url 'ReminderApp:list' %}">Назад</a>
+            <div id="error-message">{{error_message}}</div>
+        </form>
+    </body>
+
+</html>

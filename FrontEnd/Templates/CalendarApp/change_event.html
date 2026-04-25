@@ -1,0 +1,108 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Изменение события №{{event.id}}</title>
+        <link rel="stylesheet" href="{% static 'Common/css/forms.css' %}">
+
+        <style>
+            input, select
+            {
+                width: 600px;
+            }
+
+            textarea
+            {
+                min-width: 600px;
+                max-width: 600px;
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <form action="{% url 'CalendarApp:change_event_send' event.id %}" method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <h1>РЕДАКТИРОВАНИЕ события №{{event.id}}</h1>
+
+             <p>
+                <label for="id_category">Календарь:</label>
+                <select name="category" id="id_category">
+                    {% for category in categories %}
+                        <option value="{{category.id}}">{{category.category_name}}</option>
+                    {% endfor %}
+                </select>    
+            </p>
+
+            <p>
+                <label for="id_name_event">Наименование события:</label>
+                <input type="text" name="name_event" maxlength="150" id="id_name_event" value="{{event.name_event}}">
+            </p>
+
+            <p>
+                <label for="id_description_event">Описание события:</label>
+                <textarea name="description_event" cols="40" rows="3" id="id_description_event">{{event.description_event}}</textarea>
+            </p>
+
+            <p>
+                <label for="id_date_time_begin">Дата и время начала:</label>
+                <input type="datetime-local" name="date_time_begin" id="id_date_time_begin" value="{{event.date_time_begin_format_datetime_local}}">
+            </p>
+
+            <p>
+                <label for="id_date_time_end">Дата и время завершения:</label>
+                <input type="datetime-local" name="date_time_end" id="id_date_time_end" value="{{event.date_time_end_format_datetime_local}}">
+            </p>
+
+            <p>
+                <label for="id_place">Место:</label>
+                <input type="text" name="place" maxlength="150" id="id_place" value="{{event.place_for_html}}">
+            </p>
+
+            <p>
+                <label for="id_is_public">Публичное событие:</label>
+                {% if event.is_public %}
+                    <input type="checkbox" name="is_public" id="id_is_public" checked>
+                {% else %}
+                    <input type="checkbox" name="is_public" id="id_is_public">
+                {% endif %}
+            </p>
+
+
+            <p>
+                <label for="id_attach_file">Новое вложение:</label>
+                <input type="file" name="attach_file" id="id_attach_file">
+            </p>
+
+            <p>
+                <label for="id_attach_file_old">Предыдущее вложение:</label>
+                <a id="id_attach_file_old" style="width: 600px; background-color: white; border-radius: 0;" href="{{event.attach_file_link_for_html}}">{{event.attach_file_link_for_html}}</a>
+            </p>
+
+            <p>
+                <label for="id_attach_file_mode">Действия с вложением:</label>
+                <select name="attach_file_mode" id="id_attach_file_mode">
+                    <option value="none">Без изменений</option>
+                    <option value="clear">Удалить вложение</option>
+                    <option value="new">Загрузить новое вложение</option>
+                </select> 
+            </p>
+            
+            <button id="button-login" type="submit">Сохранить</button>
+            <a href="{% url 'CalendarApp:show_event' event.id %}">Назад</a>
+            
+            <div id="error-message">{{error_message}}</div>
+            <div id="success-message">{{success_message}}</div>
+
+        </form>
+
+    </body>
+
+</html>

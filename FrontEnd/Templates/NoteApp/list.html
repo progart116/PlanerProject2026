@@ -1,0 +1,93 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Заметки</title>
+        <link rel="stylesheet" href="{% static 'NoteApp/css/list.css' %}">
+        <script src="{% static 'NoteApp/js/list.js' %}"></script>
+    </head>
+
+    <body>
+
+        <div class="section-buttons">
+            <a href="{% url 'NoteApp:add_note' %}" title="Добавить заметку" target="_self"><img src="{% static 'NoteApp/img/add.png' %}" alt="Добавить заметку"></a>
+            <a href="{% url 'main_page' %}" title="На главную" target="_self"><img src="{% static 'NoteApp/img/home.png' %}" alt="На главную"></a>
+        </div>
+
+        <table cellspacing="0">
+            <tr>
+                <th>Идентификатор</th>
+                <th>Заголовок</th>
+                <th>Создано</th>
+                <th>Последнее изменение</th>
+                <th>Пользователь</th>
+            </tr>
+
+            {% for note in notes %}
+                
+                {% if note.deleted %}
+                    <tr class="row deleted" id="{{note.id}}" onclick="Select_Note('{{note.id}}')" ondblclick="window.open('{% url 'NoteApp:show_note' note.id %}', '_self')">
+                        <td>{{note.id}}</td>
+                        <td>{{note.header}}</td>
+                        <td>{{note.date_time_created|date:"d.m.Y H:i:s"}}</td>
+                        <td>{{note.date_time_modified|date:"d.m.Y H:i:s"}}</td>
+                        <td>{{note.user.django_user.username}}</td>
+                    </tr>
+                
+                {% else %}
+                    <tr class="row" id="{{note.id}}" onclick="Select_Note('{{note.id}}')" ondblclick="window.open('{% url 'NoteApp:show_note' note.id %}', '_self')">
+                        <td>{{note.id}}</td>
+                        <td>{{note.header}}</td>
+                        <td>{{note.date_time_created|date:"d.m.Y H:i:s"}}</td>
+                        <td>{{note.date_time_modified|date:"d.m.Y H:i:s"}}</td>
+                        <td>{{note.user.django_user.username}}</td>
+                    </tr>
+                {% endif %}
+            
+            {% endfor %}
+        
+        </table>
+
+
+
+        <div class="mobile-content">
+            
+            {% if not notes %}
+            <div style="margin-left: 3vw; color: rgb(255, 163, 163); font-weight: bold; font-size: 2.5em;">Список заметок пуст</div>
+            {% endif %}
+            
+            {% for note in notes %}
+                
+                {% if note.deleted %}
+
+                <a href="{% url 'NoteApp:show_note' note.id %}">
+                    <div class="mobile-block deleted">
+                        <div class="mobile-header">{{note.header}}</div>
+                        <div class="mobile-id">ID: {{note.id}}</div>
+                        <div class="mobile-user">Пользователь: {{note.user.django_user.username}}</div>
+                    </div>
+                </a>
+                
+                {% else %}
+                
+                <a href="{% url 'NoteApp:show_note' note.id %}">
+                    <div class="mobile-block">
+                        <div class="mobile-header">{{note.header}}</div>
+                        <div class="mobile-id">ID: {{note.id}}</div>
+                        <div class="mobile-user">Пользователь: {{note.user.django_user.username}}</div>
+                    </div>
+                </a>
+                
+                {% endif %}
+           
+            {% endfor %}
+        
+        </div>
+        
+    </body>
+
+</html>

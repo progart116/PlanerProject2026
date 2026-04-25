@@ -1,0 +1,42 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Напоминания</title>
+        <link rel="stylesheet" href="{% static 'FinanceApp/css/book.css' %}">
+    </head>
+
+    <body>
+        
+        <div class="links">
+            <a href="{% url 'ReminderApp:add' %}"><div>Добавить напоминание</div></a>
+            <a href="{% url 'main_page' %}"><div>Главная</div></a>
+        </div>
+
+        <table cellspacing="0">
+            
+            <tr>
+                <th>Дата</th>
+                <th>Время</th>
+                <th>Название</th>
+            </tr>
+
+            {% for remind in reminds %}
+
+                <tr>
+                    <th>{{remind.date_time|date:"d.m.Y"}}</th>
+                    <th>{{remind.date_time|date:"H:i:s"}}</th>
+                    <th>{{remind.name}}</th>
+                </tr>
+                
+            {% endfor %}
+        
+        </table>
+
+    </body>
+
+</html>

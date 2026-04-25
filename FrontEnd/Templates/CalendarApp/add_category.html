@@ -1,0 +1,26 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Добавление календаря</title>
+        <link rel="stylesheet" href="{% static 'Common/css/forms.css' %}">
+    </head>
+
+    <body>
+
+        <form action="{% url 'CalendarApp:add_category_send' %}" method="post">
+            {% csrf_token %}
+            <h1>Добавление календаря</h1>
+            {{ form.as_p }}
+            <button id="button-login" type="submit">Добавить</button>
+            <a href="{% url 'CalendarApp:list_events' %}">Назад</a>
+            <div id="error-message">{{error_message}}</div>
+        </form>
+
+    </body>
+
+</html>

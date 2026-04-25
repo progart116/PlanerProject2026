@@ -1,0 +1,26 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Добавление напоминания для события №{{event.id}}</title>
+        <link rel="stylesheet" href="{% static 'Common/css/forms.css' %}">
+    </head>
+
+    <body>
+
+        <form action="{% url 'CalendarApp:add_remind_send' event.id %}" method="post">
+            {% csrf_token %}
+            <h1>Добавление напоминания для события №{{event.id}}</h1>
+            {{ form.as_p }}
+            <button id="button-login" type="submit">Добавить</button>
+            <a href="{% url 'CalendarApp:show_event' event.id %}">Назад</a>
+            <div id="error-message">{{error_message}}</div>
+        </form>
+
+    </body>
+
+</html>

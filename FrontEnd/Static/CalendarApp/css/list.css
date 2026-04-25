@@ -1,0 +1,320 @@
+*
+{
+    margin: 0;
+    border: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body
+{
+    background: linear-gradient(75deg, #0a1119 0%, #021719 25%, #0b2f4d 50%, #09093f 75%);
+    color: white;
+}
+
+
+@media (min-width: 992px)
+{
+
+    #desktop-design
+    {
+        visibility: visible;
+    }
+
+    #mobile-design
+    {
+        visibility: hidden;
+        display: none;
+    }
+
+    .desktop-grid-container
+    {
+        display: grid;
+        grid-template-columns: 1fr 4fr;
+        grid-template-rows: 1fr 4fr;
+        gap: 30px;
+        width: 98vw;
+        height: 98vh;
+    }
+
+    .month-calendar
+    {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+    }
+
+    .month-calendar > table
+    {
+        border-spacing: 0px;
+        width: 100%;
+        height: 100%;
+    }
+
+    .month-calendar > table > tr > th
+    {
+        border: 1px solid white;
+        text-align: center;
+
+    }
+
+    .month-calendar > table > tr > td
+    {
+        border: 1px solid white;
+        text-align: center;
+    }
+
+    .month-calendar > table > tr > th:nth-child(6), 
+    .month-calendar > table > tr > th:nth-child(7),
+    .month-calendar > table > tr > td:nth-child(6), 
+    .month-calendar > table > tr > td:nth-child(7)
+    {
+        color: red;
+    }
+
+    .categories
+    {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+    }
+
+    .categories > h1
+    {
+        text-align: center;
+    }
+
+    .category
+    {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 0;
+        margin: 15px 0;
+        background-color: #00ff001e;
+        padding: 10px;
+        border-radius: 15px;
+    }
+
+    .category > .category_name
+    {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+        font-size: 1.5em;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .category > .category_owner
+    {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+        font-size: 0.7em;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .category > .category_change
+    {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+    
+    .category > .category_change > a
+    {
+        color: white;
+        text-decoration: none;
+        align-self: flex-end;
+    }
+
+    .add_category
+    {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-top: 50px;
+        width: 100%;
+        height: 40px;
+        border-radius: 15px;
+        border: 0;
+        text-decoration: none;
+        text-align: center;
+        color: #000000;
+        background-color: #8dffc2;
+    }
+
+    .main_page
+    {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-top: 15px;
+        width: 100%;
+        height: 40px;
+        border-radius: 15px;
+        border: 0;
+        text-decoration: none;
+        text-align: center;
+        color: #000000;
+        background-color: #828cfe;
+    }
+
+    .events
+    {
+        grid-column: 2 / 3;
+        grid-row: 1 / 3;
+    }
+
+    .events > h1
+    {
+        text-align: center;
+    }
+
+    .event
+    {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+        margin: 30px 0;
+        background-color: #1820ff42;
+        padding: 10px;
+        border-radius: 15px;
+        color: white;
+        text-decoration: none;
+    }
+
+}
+
+
+
+@media (max-width: 992px)
+{
+
+    #desktop-design
+    {
+        visibility: hidden;
+        display: none;
+    }
+
+    #mobile-design
+    {
+        visibility: visible;
+    }
+
+    .events
+    {
+        grid-column: 2 / 3;
+        grid-row: 1 / 3;
+    }
+
+    .events > h1
+    {
+        text-align: center;
+    }
+
+    .event
+    {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+        margin: 30px 0;
+        background-color: #1820ff42;
+        padding: 10px;
+        border-radius: 15px;
+        color: white;
+        text-decoration: none;
+    }
+
+    .categories
+    {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+    }
+
+    .categories > h1
+    {
+        text-align: center;
+    }
+
+    .category
+    {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 0;
+        margin: 15px 0;
+        background-color: #00ff001e;
+        padding: 10px;
+        border-radius: 15px;
+    }
+
+    .category > .category_name
+    {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+        font-size: 1.5em;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .category > .category_owner
+    {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+        font-size: 0.7em;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .category > .category_change
+    {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+    
+    .category > .category_change > a
+    {
+        color: white;
+        text-decoration: none;
+        align-self: flex-end;
+    }
+
+    .add_category
+    {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-top: 50px;
+        width: 100%;
+        height: 40px;
+        border-radius: 15px;
+        border: 0;
+        text-decoration: none;
+        text-align: center;
+        color: #000000;
+        background-color: #8dffc2;
+    }
+
+    .main_page
+    {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-top: 15px;
+        width: 100%;
+        height: 40px;
+        border-radius: 15px;
+        border: 0;
+        text-decoration: none;
+        text-align: center;
+        color: #000000;
+        background-color: #828cfe;
+    }
+
+}

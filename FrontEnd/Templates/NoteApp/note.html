@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Заметка №{{note.id}}</title>
+        <link rel="stylesheet" href="{% static 'NoteApp/css/note.css' %}">
+    </head>
+
+    <body>
+
+        <div class="section-links">
+            <a href="{% url 'NoteApp:list_notes' %}" title="К списку заметок" target="_self"><img src="{% static 'NoteApp/img/to_main.png' %}" alt="К списку заметок"></a>
+            <a href="{% url 'main_page' %}" target="_self" title="На главную" target="_self"><img src="{% static 'NoteApp/img/home.png' %}" alt="На главную"></a>
+        </div>
+        
+        <form action="{% url 'NoteApp:save_note' note.id %}" method="post">
+            
+            {% csrf_token %}
+            
+            {% if note.deleted %}
+            <p id="mark-deleted">ВНИМАНИЕ! Заметка удалена!</p>
+            {% endif %}
+            
+            <p>Заголовок</p>
+            <input type="text" name="header" value="{{note.header}}">
+            <p>Содержание</p>
+            <textarea name="content" id="">{{note.content}}</textarea>
+            
+            <div class="section-buttons">
+                <button type="submit" id="save-button">Сохранить</button>
+                <a href="{% url 'NoteApp:delete_note' note.id %}" id="delete-button" target="_self"><div>Удалить</div></a></button>
+            </div>
+
+            <div id="error-message">{{error_message}}</div>
+            <div id="success-message">{{success_message}}</div>
+
+        </form>
+
+    </body>
+
+</html>

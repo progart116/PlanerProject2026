@@ -1,0 +1,116 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Событие №{{event.id}}</title>
+        <link rel="stylesheet" href="{% static 'Common/css/forms.css' %}">
+
+        <style>
+            
+            input, select
+            {
+                width: 600px;
+            }
+
+            table th, table td
+            {
+                border: 1px solid white;
+            }
+
+            textarea
+            {
+                min-width: 600px;
+                max-width: 600px;
+            }
+            
+        </style>
+
+    </head>
+
+    <body>
+
+        <form>
+
+            <h1>Событие №{{event.id}}</h1>
+
+            <p>
+                <label for="id_category">Календарь:</label>
+                <input type="text" readonly name="category" id="id_category" value="{{event.category.category_name}}">
+            </p>
+
+            <p>
+                <label for="id_name_event">Наименование события:</label>
+                <input type="text" name="name_event" maxlength="150" readonly id="id_name_event" value="{{event.name_event}}">
+            </p>
+
+            <p>
+                <label for="id_description_event">Описание события:</label>
+                <textarea name="description_event" readonly cols="40" rows="3" id="id_description_event">{{event.description_event}}</textarea>
+            </p>
+
+            <p>
+                <label for="id_date_time_begin">Дата и время начала:</label>
+                <input type="text" name="date_time_begin" id="id_date_time_begin" readonly value="{{event.date_time_begin|date:'d.m.Y H:i:s'}}">
+            </p>
+
+            <p>
+                <label for="id_date_time_end">Дата и время завершения:</label>
+                <input type="text" name="date_time_end" id="id_date_time_end" readonly value="{{event.date_time_end|date:'d.m.Y H:i:s'}}">
+            </p>
+
+            <p>
+                <label for="id_place">Место:</label>
+                <input type="text" name="place" maxlength="150" id="id_place" readonly value="{{event.place_for_html}}">
+            </p>
+
+            <p>
+                <label for="id_is_public">Публичное событие:</label>
+                <input type="text" name="is_public" id="id_is_public" readonly value="{{event.is_public_for_html}}">
+            </p>
+
+
+            <p>
+                <label for="id_attach_file">Вложение:</label>
+                <a style="width: 600px; background-color: white; border-radius: 0;" href="{{event.attach_file_link_for_html}}">{{event.attach_file_link_for_html}}</a>
+            </p>
+            
+            <div id="error-message">{{error_message}}</div>
+            <div id="success-message">{{success_message}}</div>
+            
+            <a href="{% url 'CalendarApp:change_event' event.id %}">Редактировать</a>
+            <a href="{% url 'CalendarApp:list_events' %}">Назад</a>
+            <a style="background-color: #ffa1a1; margin-top: 70px;" href="{% url 'CalendarApp:delete_event' event.id %}">Удалить</a>
+        
+            <h1 style="margin-top: 100px;">Напоминания</h1>
+            
+            <table cellspacing="0" style="width: 100%; color: white;">
+                
+                <tr>
+                    <th>ID</th>
+                    <th>Дата</th>
+                    <th>Время</th>
+                    <th>Удаление</th>
+                </tr>
+
+                {% for remind in reminds %}
+                <tr>
+                    <th>{{remind.id}}</th>
+                    <th>{{remind.date_time_remind|date:"d.m.Y"}}</th>
+                    <th>{{remind.date_time_remind|date:"H:i:s"}}</th>
+                    <th><a style="color: #ffa1a1; background-color: transparent; border-radius: 0;" href="{% url 'CalendarApp:delete_remind' remind.id %}">Удалить</a></th>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+            <a href="{% url 'CalendarApp:add_remind' event.id %}">Добавить напоминание</a>
+
+        </form>
+
+    </body>
+
+</html>

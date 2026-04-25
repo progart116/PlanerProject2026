@@ -1,0 +1,88 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Профиль</title>
+        <link rel="stylesheet" href="{% static 'UserLogApp/css/profile.css' %}">
+    </head>
+
+    <body>
+        
+        <form action="{% url 'UserLogApp:change_data' %}" method="post">
+            
+            {% csrf_token %}
+            
+            <h1>Профиль</h1>
+            
+            <p>
+                <label for="id_login">Логин:</label>
+                <input class="read-only" type="text" name="login" maxlength="150" readonly id="id_login" value="{{user.django_user.username}}">
+            </p>
+
+            <p>
+                <label for="id_surname">Фамилия:</label>
+                <input type="text" name="surname" maxlength="300" id="id_surname" value="{{user.surname}}">            
+            </p>
+
+            <p>
+                <label for="id_firstname">Имя:</label>
+                <input type="text" name="firstname" maxlength="300" id="id_firstname" value="{{user.firstname}}">            
+            </p>
+            
+            <p>
+                <label for="id_secondname">Отчество:</label>
+                <input type="text" name="secondname" maxlength="300" id="id_secondname" value="{{user.secondname}}">
+            </p>
+            
+            <p>
+                <label for="id_phone">Телефон:</label>
+                <input type="text" name="phone" maxlength="50" id="id_phone" value="{{user.phone}}">
+            </p>
+
+            
+            <p>
+                <label for="id_email">E-mail:</label>
+                <input type="text" name="email" maxlength="500" id="id_email" value="{{user.email}}">     
+            </p>
+
+            <button type="submit">Изменить данные</button>
+            <a href="{% url 'main_page' %}">Главная</a>
+
+            <div id="error-message">{{error_message}}</div>
+
+            <div id="success-message">{{success_message}}</div>
+
+        </form>
+
+        <form action="{% url 'UserLogApp:change_password' %}" method="post">
+
+            {% csrf_token %}
+            
+            <h1>Смена пароля</h1>
+            
+            <p>
+                <label for="old_password">Старый пароль:</label>
+                <input type="password" name="old_password" minlength="8" maxlength="30" required id="old_password">
+            </p>
+
+            <p>
+                <label for="new_password">Новый пароль:</label>
+                <input type="password" name="new_password" minlength="8" maxlength="30" required id="new_password">
+            </p>
+
+            <p>
+                <label for="confirm_password">Новый пароль (повторно):</label>
+                <input type="password" name="confirm_password" minlength="8" maxlength="30" required id="confirm_password">
+            </p>
+
+            <button type="submit">Сменить пароль</button>
+
+        </form>
+
+    </body>
+
+</html>

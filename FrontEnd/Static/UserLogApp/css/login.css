@@ -1,0 +1,76 @@
+*
+{
+    margin: 0;
+    border: 0;
+    padding: 0;
+    font-family: 'Courier New';
+    font-size: 26pt;
+}
+
+body
+{
+    background: linear-gradient(45deg, #32373b 0%, #4a5859 25%, #32373b 50%, #212143 75%);
+    width: 98vw;
+    height: 98vh;
+    display: grid;
+}
+
+form
+{
+    background-color: #0002;
+    margin: auto;
+    padding: 15px 50px;
+    border-radius: 25px;
+    box-shadow: 5px 5px 5px 5px #000000;
+}
+
+.title
+{
+    color: white;
+}
+
+@media (max-width: 992px)
+{
+    *
+    {
+        font-family: 'Courier New';
+        font-size: 10pt;
+    }
+}
+
+button
+{
+    display: block;
+    margin-top: 15px;
+    width: 100%;
+    border-radius: 15px;
+    border: 0;
+}
+
+#button-login
+{
+    color: #000000;
+    background-color: #8dffc2;
+    cursor: pointer;
+}
+
+#button-register
+{
+    display: block;
+    margin-top: 15px;
+    width: 100%;
+    border-radius: 15px;
+    border: 0;
+    text-decoration: none;
+    text-align: center;
+    color: #000000;
+    background-color: #828cfe;
+}
+
+#error-message
+{
+    margin-top: 25px;
+    color: red;
+    font-weight: bold;
+    font-size: 0.5em;
+}

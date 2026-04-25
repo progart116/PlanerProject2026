@@ -1,0 +1,115 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Календари событий</title>
+        <link rel="stylesheet" href="{% static 'CalendarApp/css/list.css' %}">
+        <script src="{% static 'CalendarApp/js/calendar.js' %}"></script>
+    </head>
+
+    <body>
+
+        <div id="desktop-design">
+            
+            <div class="desktop-grid-container">
+                
+                <div class="month-calendar"></div>
+                
+                <div class="categories">
+                    
+                    <h1>Календари</h1>
+                    
+                    {% for category in categories %}
+                    
+                        <div class="category">
+                            <div class="category_name">{{category.category_name}}</div>
+                            <div class="category_owner"><div>Владелец: {{category.category_owner.django_user.username}}</div></div>
+                            <div class="category_change" ><a href="{% url 'CalendarApp:change_category' category.id %}">Изменить...</a></div>
+                        </div>
+                        
+                    {% endfor %}
+
+                    <a class="add_category" href="{% url 'CalendarApp:add_category' %}"><div>Добавить календарь</div></a>
+                    <a class="main_page" href="{% url 'main_page' %}"><div>Главная</div></a>
+
+                </div>
+                
+                <div class="events">
+                    
+                    <h1>События</h1>
+
+                    {% for event in events %}
+                        <a class="event" href="{% url 'CalendarApp:show_event' event.id %}">
+                            <div style="font-size: 1.5em; font-weight: bold;">Название: {{event.name_event}}</div>
+                            <div>Идентификатор: {{event.id}}</div>
+                            <div>Начало: {{event.date_time_begin}}</div>
+                            <div>Конец:{{event.date_time_end}}</div>
+                            <div></div>
+                            <div>Календарь: {{event.category.category_name}}</div>
+                        </a>
+                    {% endfor %}
+
+                    <a class="add_category" href="{% url 'CalendarApp:add_event' %}"><div>Добавить событие</div></a>
+               
+                </div>
+            
+            </div>
+
+        </div>
+
+        <div id="mobile-design">
+
+            <div class="categories">
+                    
+                <h1>Календари</h1>
+                
+                {% for category in categories %}
+                
+                    <div class="category">
+                        <div class="category_name">{{category.category_name}}</div>
+                        <div class="category_owner"><div>Владелец: {{category.category_owner.django_user.username}}</div></div>
+                        <div class="category_change" ><a href="{% url 'CalendarApp:change_category' category.id %}">Изменить...</a></div>
+                    </div>
+                    
+                {% endfor %}
+
+                <a class="add_category" href="{% url 'CalendarApp:add_category' %}"><div>Добавить календарь</div></a>
+                <a class="main_page" href="{% url 'main_page' %}"><div>Главная</div></a>
+
+            </div>
+
+            <div style="height: 50px;"></div>
+
+            <div class="events">
+                    
+                <h1>События</h1>
+
+                {% for event in events %}
+                    <a class="event" href="{% url 'CalendarApp:show_event' event.id %}">
+                        <div style="font-size: 1.5em; font-weight: bold;">Название: {{event.name_event}}</div>
+                        <div>Идентификатор: {{event.id}}</div>
+                        <div>Начало: {{event.date_time_begin}}</div>
+                        <div>Конец:{{event.date_time_end}}</div>
+                        <div></div>
+                        <div>Календарь: {{event.category.category_name}}</div>
+                    </a>
+                {% endfor %}
+
+                <a class="add_category" href="{% url 'CalendarApp:add_event' %}"><div>Добавить событие</div></a>
+            
+            </div>
+
+        </div>
+
+        <script>
+            var currentDate = new Date();
+            CreateCalendar(currentDate.getMonth(), currentDate.getFullYear(0));
+        </script>
+    
+    </body>
+
+</html>

@@ -1,0 +1,55 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Планер 2026 — Главная</title>
+        <link rel="stylesheet" href="{% static 'Common/css/main.css' %}">
+
+        <style>
+            body
+            {
+                background-image: url("{% static 'Common/img/background.png' %}");
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+            
+            .profile-button
+            {
+                background-image: url("{% static 'Common/img/user.png' %}");
+                
+            }
+
+            .logout-button
+            {
+                background-image: url("{% static 'Common/img/logout.png' %}");
+            }
+        </style>
+
+    </head>
+
+    <body>
+
+        <div class="content">
+
+            <div class="panel">
+                <a href="{% url 'UserLogApp:profile' %}"><div class="profile-button"></div></a>
+                <div class="profile-info">Пользователь: {{user.django_user.username}}</div>
+                <a href="{% url 'UserLogApp:logout' %}"><div class="logout-button"></div></a>
+            </div>
+            
+            <div class="main-container">
+                <a class="child-link" href="{% url 'CalendarApp:list_events' %}">КАЛЕНДАРЬ</a>
+                <a class="child-link" href="{% url 'ReminderApp:list' %}">НАПОМИНАНИЯ</a>
+                <a class="child-link" href="{% url 'NoteApp:list_notes' %}">ЗАМЕТКИ</a>
+                <a class="child-link" href="{% url 'FinanceApp:finance_book' %}">ФИНАНСЫ</a>
+            </div>
+        
+        </div>
+
+    </body>
+
+</html>

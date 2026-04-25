@@ -1,0 +1,9 @@
+private.py
+*.pyc
+pycache/
+__pycache__/
+db.sqlite3
+media/
+Media/
+note.txt
+.vscode

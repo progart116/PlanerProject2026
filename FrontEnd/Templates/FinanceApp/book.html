@@ -1,0 +1,60 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Финансовая книжка</title>
+        <link rel="stylesheet" href="{% static 'FinanceApp/css/book.css' %}">
+    </head>
+
+    <body>
+
+        <div class="links">
+            <a style="background-color: #a1ffa1;" href="{% url 'FinanceApp:add_deposit' %}"><div>Добавить доход</div></a>
+            <a style="background-color: #ff8787;" href="{% url 'FinanceApp:add_credit' %}"><div>Добавить расход</div></a>
+            <a href="{% url 'main_page' %}"><div>Главная</div></a>
+        </div>
+
+        <table cellspacing="0">
+            
+            <tr>
+                <th>Дата</th>
+                <th>Время</th>
+                <th>Доход</th>
+                <th>Расход</th>
+                <th>Остаток</th>
+                <th>Основание</th>
+            </tr>
+
+            {% for operation in book %}
+
+                {% if operation.is_deposit %}
+                    <tr class="deposit-row">
+                        <th>{{operation.date}}</th>
+                        <th>{{operation.time}}</th>
+                        <th>{{operation.amount_money_format}}</th>
+                        <th></th>
+                        <th>{{operation.balance_money_format}}</th>
+                        <th>{{operation.reason}}</th>
+                    </tr>
+                {% else %}
+                    <tr class="credit-row">
+                        <th>{{operation.date}}</th>
+                        <th>{{operation.time}}</th>
+                        <th></th>
+                        <th>{{operation.amount_money_format}}</th>
+                        <th>{{operation.balance_money_format}}</th>
+                        <th>{{operation.reason}}</th>
+                    </tr>
+                {% endif %}
+
+            {% endfor %}
+        
+        </table>
+    
+    </body>
+
+</html>
